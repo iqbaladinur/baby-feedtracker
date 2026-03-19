@@ -63,6 +63,14 @@ export const useSessionStore = defineStore('session', () => {
     }
   }
 
+  async function updateSession(updated: FeedingSession) {
+    await db.addSession(toRaw(updated))
+    const index = sessions.value.findIndex(s => s.id === updated.id)
+    if (index !== -1) {
+      sessions.value[index] = updated
+    }
+  }
+
   async function removeSession(id: string) {
     await db.deleteSession(id)
     sessions.value = sessions.value.filter(s => s.id !== id)
@@ -92,6 +100,7 @@ export const useSessionStore = defineStore('session', () => {
     startSession,
     endSession,
     updateActiveSide,
+    updateSession,
     removeSession,
     cancelSession,
     clearAll,

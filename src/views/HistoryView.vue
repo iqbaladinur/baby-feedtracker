@@ -52,6 +52,10 @@ async function deleteSession(id: string) {
     timerStore.clearMissedReminder()
   }
 }
+
+async function editSession(updated: FeedingSession) {
+  await sessionStore.updateSession(updated)
+}
 </script>
 
 <template>
@@ -74,6 +78,7 @@ async function deleteSession(id: string) {
           :key="session.id"
           :session="session"
           @delete="deleteSession"
+          @edit="editSession"
         />
       </div>
     </div>
